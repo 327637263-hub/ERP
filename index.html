@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>轻量 ERP 演示原型</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand">
+          <div class="brand-mark">E</div>
+          <div>
+            <strong>轻量 ERP</strong>
+            <span>演示模型</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-section="dashboard">
+            <span class="nav-icon">⌂</span>
+            <span>首页看板</span>
+          </button>
+          <button class="nav-item" data-section="sales">
+            <span class="nav-icon">↗</span>
+            <span>销售管理</span>
+          </button>
+          <button class="nav-item" data-section="purchase">
+            <span class="nav-icon">↙</span>
+            <span>采购管理</span>
+          </button>
+          <button class="nav-item" data-section="inventory">
+            <span class="nav-icon">▦</span>
+            <span>库存管理</span>
+          </button>
+          <button class="nav-item" data-section="finance">
+            <span class="nav-icon">¥</span>
+            <span>财务简版</span>
+          </button>
+          <button class="nav-item" data-section="settings">
+            <span class="nav-icon">⚙</span>
+            <span>系统设置</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span>版本</span>
+          <strong>MVP 0.1</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">ERP MVP 展示模型</p>
+            <h1 id="pageTitle">首页看板</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" title="导出报表" aria-label="导出报表">⇩</button>
+            <button class="icon-button" title="新增单据" aria-label="新增单据">＋</button>
+            <div class="user-chip">
+              <span class="avatar">管</span>
+              <span>管理员</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="content-section active" id="dashboard">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>今日销售额</span>
+              <strong>¥ 28,640</strong>
+              <small class="up">较昨日 +12.4%</small>
+            </article>
+            <article class="metric-card">
+              <span>待收款</span>
+              <strong>¥ 86,200</strong>
+              <small>12 笔订单</small>
+            </article>
+            <article class="metric-card warning">
+              <span>库存预警</span>
+              <strong>8</strong>
+              <small>低于安全库存</small>
+            </article>
+            <article class="metric-card">
+              <span>本月利润粗算</span>
+              <strong>¥ 43,910</strong>
+              <small class="up">毛利率 21.7%</small>
+            </article>
+          </div>
+
+          <div class="dashboard-layout">
+            <section class="panel wide">
+              <div class="panel-header">
+                <h2>业务闭环</h2>
+                <span>销售、采购、库存、财务联动</span>
+              </div>
+              <div class="flow-strip">
+                <div class="flow-step done">
+                  <b>客户下单</b>
+                  <span>生成销售订单</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step done">
+                  <b>仓库出库</b>
+                  <span>库存自动减少</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step active-step">
+                  <b>财务收款</b>
+                  <span>产生应收款</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                  <b>报表统计</b>
+                  <span>销售与利润汇总</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>销售趋势</h2>
+                <span>近 7 日</span>
+              </div>
+              <div class="bar-chart" aria-label="销售趋势柱状图">
+                <span style="height: 48%"></span>
+                <span style="height: 68%"></span>
+                <span style="height: 54%"></span>
+                <span style="height: 82%"></span>
+                <span style="height: 61%"></span>
+                <span style="height: 74%"></span>
+                <span style="height: 92%"></span>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>待处理事项</h2>
+              <span>今天需要确认</span>
+            </div>
+            <div class="task-list">
+              <div class="task-row">
+                <span class="status-dot amber"></span>
+                <b>SO-20260711-003</b>
+                <span>客户订单待审核</span>
+                <em>¥ 16,800</em>
+              </div>
+              <div class="task-row">
+                <span class="status-dot red"></span>
+                <b>SKU-1008</b>
+                <span>库存低于安全线</span>
+                <em>剩余 6 件</em>
+              </div>
+              <div class="task-row">
+                <span class="status-dot green"></span>
+                <b>PO-20260710-006</b>
+                <span>采购到货待入库</span>
+                <em>3 个商品</em>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="content-section" id="sales">
+          <div class="section-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <h2>销售订单</h2>
+                <button class="primary-button">新建销售单</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>单号</th>
+                    <th>客户</th>
+                    <th>金额</th>
+                    <th>状态</th>
+                    <th>交付日期</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>SO-20260711-003</td>
+                    <td>杭州启明商贸</td>
+                    <td>¥ 16,800</td>
+                    <td><span class="badge pending">待审核</span></td>
+                    <td>2026-07-14</td>
+                  </tr>
+                  <tr>
+                    <td>SO-20260711-002</td>
+                    <td>上海云川零售</td>
+                    <td>¥ 9,240</td>
+                    <td><span class="badge success">已出库</span></td>
+                    <td>2026-07-12</td>
+                  </tr>
+                  <tr>
+                    <td>SO-20260710-009</td>
+                    <td>苏州百诚供应链</td>
+                    <td>¥ 22,600</td>
+                    <td><span class="badge info">待收款</span></td>
+                    <td>2026-07-15</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h2>销售流程</h2>
+                <span>订单到收款</span>
+              </div>
+              <ol class="step-list">
+                <li>新建客户与销售订单</li>
+                <li>审核价格、库存和账期</li>
+                <li>仓库确认销售出库</li>
+                <li>系统生成应收款</li>
+                <li>财务登记收款完成</li>
+              </ol>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-section" id="purchase">
+          <div class="section-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <h2>采购订单</h2>
+                <button class="primary-button">新建采购单</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>单号</th>
+                    <th>供应商</th>
+                    <th>商品数</th>
+                    <th>金额</th>
+                    <th>状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>PO-20260710-006</td>
+                    <td>宁波佳品工贸</td>
+                    <td>3</td>
+                    <td>¥ 31,500</td>
+                    <td><span class="badge pending">待入库</span></td>
+                  </tr>
+                  <tr>
+                    <td>PO-20260709-002</td>
+                    <td>广州恒源包装</td>
+                    <td>5</td>
+                    <td>¥ 12,980</td>
+                    <td><span class="badge success">已完成</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h2>供应商表现</h2>
+                <span>近 30 日</span>
+              </div>
+              <div class="score-list">
+                <div><span>准时到货率</span><b>92%</b></div>
+                <div><span>退货率</span><b>1.8%</b></div>
+                <div><span>平均交期</span><b>4.5 天</b></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-section" id="inventory">
+          <div class="section-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <h2>库存查询</h2>
+                <button class="secondary-button">盘点</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>商品编号</th>
+                    <th>商品名称</th>
+                    <th>仓库</th>
+                    <th>现有库存</th>
+                    <th>安全库存</th>
+                    <th>状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>SKU-1008</td>
+                    <td>标准零件 A</td>
+                    <td>主仓</td>
+                    <td>6</td>
+                    <td>20</td>
+                    <td><span class="badge danger">预警</span></td>
+                  </tr>
+                  <tr>
+                    <td>SKU-2031</td>
+                    <td>包装盒 M</td>
+                    <td>辅料仓</td>
+                    <td>420</td>
+                    <td>120</td>
+                    <td><span class="badge success">正常</span></td>
+                  </tr>
+                  <tr>
+                    <td>SKU-3102</td>
+                    <td>成品套装 B</td>
+                    <td>成品仓</td>
+                    <td>58</td>
+                    <td>50</td>
+                    <td><span class="badge info">可售</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h2>库存流水</h2>
+                <span>最近记录</span>
+              </div>
+              <div class="timeline">
+                <div><b>销售出库</b><span>SKU-3102 -12 件</span></div>
+                <div><b>采购入库</b><span>SKU-2031 +200 件</span></div>
+                <div><b>库存调拨</b><span>SKU-1008 主仓 → 门店仓</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="content-section" id="finance">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>应收款</span>
+              <strong>¥ 86,200</strong>
+              <small>12 笔未结清</small>
+            </article>
+            <article class="metric-card">
+              <span>应付款</span>
+              <strong>¥ 54,480</strong>
+              <small>7 笔待支付</small>
+            </article>
+            <article class="metric-card">
+              <span>本月收款</span>
+              <strong>¥ 213,700</strong>
+              <small class="up">回款率 78%</small>
+            </article>
+          </div>
+          <section class="panel">
+            <div class="panel-header">
+              <h2>资金待办</h2>
+              <button class="primary-button">登记收款</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>来源单据</th>
+                  <th>往来单位</th>
+                  <th>类型</th>
+                  <th>金额</th>
+                  <th>到期日</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>SO-20260710-009</td>
+                  <td>苏州百诚供应链</td>
+                  <td>应收</td>
+                  <td>¥ 22,600</td>
+                  <td>2026-07-20</td>
+                </tr>
+                <tr>
+                  <td>PO-20260710-006</td>
+                  <td>宁波佳品工贸</td>
+                  <td>应付</td>
+                  <td>¥ 31,500</td>
+                  <td>2026-07-18</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </section>
+
+        <section class="content-section" id="settings">
+          <div class="section-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <h2>角色权限</h2>
+                <button class="secondary-button">新增角色</button>
+              </div>
+              <div class="role-grid">
+                <div class="role-card">
+                  <b>老板</b>
+                  <span>看板、报表、全部单据</span>
+                </div>
+                <div class="role-card">
+                  <b>销售</b>
+                  <span>客户、销售订单、收款状态</span>
+                </div>
+                <div class="role-card">
+                  <b>采购</b>
+                  <span>供应商、采购订单、付款状态</span>
+                </div>
+                <div class="role-card">
+                  <b>仓库</b>
+                  <span>入库、出库、盘点、调拨</span>
+                </div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h2>操作日志</h2>
+                <span>审计追踪</span>
+              </div>
+              <div class="timeline">
+                <div><b>管理员</b><span>审核销售订单 SO-20260711-003</span></div>
+                <div><b>仓库张三</b><span>完成采购入库 PO-20260709-002</span></div>
+                <div><b>财务李四</b><span>登记客户回款 ¥ 9,240</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

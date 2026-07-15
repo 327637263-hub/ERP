@@ -1,0 +1,6 @@
+{
+  "enabledMcpjsonServers": [
+    "vision",
+    "paste-image"
+  ]
+}
